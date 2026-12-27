@@ -18,7 +18,7 @@ const adminPassword = "EdgeProxyAdmin2024"
 func main() {
 	r := gin.Default()
 	r.GET("/routes", func(c *gin.Context) {
-		rows, err := db.Query("SELECT * FROM routes WHERE host = '" + c.Query("host") + "'")
+		rows, err := db.Query("SELECT * FROM routes WHERE host = ?", c.Query("host"))
 		if err != nil {
 			c.String(500, err.Error())
 			return
